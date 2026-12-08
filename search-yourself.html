@@ -29,7 +29,8 @@ a{color:inherit}
 .bar{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;border-bottom:1px solid var(--line)}
 .logo{letter-spacing:.18em;font-size:14px;color:var(--text)}
 .logo span{color:var(--cold)}
-.badge{border:1px solid #3d4b5c;color:var(--dim);font-size:11px;letter-spacing:.12em;padding:2px 8px}
+.badge{border:1px solid #3d4b5c;color:var(--dim);font-size:11px;letter-spacing:.12em;padding:2px 8px;text-decoration:none}
+a.badge:hover{border-color:var(--cold);color:var(--cold)}
 
 main{flex:1 0 auto;width:100%;max-width:1040px;margin:0 auto;padding:32px 24px 64px}
 .screen{display:none;animation:fade .45s ease}
@@ -165,7 +166,7 @@ footer nav{display:flex;gap:16px}
 
 <header class="bar">
   <div class="logo">FACE<span>INDEX</span></div>
-  <div class="badge">EXHIBIT</div>
+  <a class="badge" href="index.html" aria-label="Back to the exhibit page">&larr; EXHIBIT</a>
 </header>
 
 <main>
@@ -194,7 +195,7 @@ footer nav{display:flex;gap:16px}
       <h2>Where have you posted photos of yourself?</h2>
       <p>Select any that apply. Nothing is saved. This only changes what the exhibit shows you.</p>
       <div class="chips" id="chips"></div>
-      <div><button class="btn" id="scan-go">Search for my face</button></div>
+      <div class="next" style="margin-top:0"><button class="ghost" id="where-back">Back</button><button class="btn" id="scan-go">Search for my face</button></div>
     </div>
   </section>
 
@@ -220,6 +221,7 @@ footer nav{display:flex;gap:16px}
     </div>
     <div class="grid" id="grid"></div>
     <div class="next">
+      <button class="ghost" id="res-back">Back</button>
       <button class="ghost" id="to-who">Who has searched for you?</button>
       <button class="ghost" id="to-del">Delete my face</button>
       <span class="hint">Press Esc to turn cards back over.</span>
@@ -472,9 +474,10 @@ function buildSources(){
 }
 
 /* scanning */
-function startScan(){
+function startScan(push = true){
   buildResults();
   show("s-scan");
+  if (push) step("s-scan");
   const total = 70000000000, dur = 3800, t0 = performance.now();
   const lines = ["> loading index", "> sources: social media, news sites, photo hosts", "> extracting face geometry", "> comparing against 70B+ faces", "> 5 strong matches"];
   $("scanlog").innerHTML = "";
@@ -484,19 +487,20 @@ function startScan(){
     const p = Math.min(1, (now - t0)/dur);
     $("count").textContent = Math.round(total * p * p).toLocaleString("en-US");
     $("fill").style.width = (p*100) + "%";
-    if (p < 1) requestAnimationFrame(tick); else later(() => show("s-results"), 600);
+    if (p < 1) requestAnimationFrame(tick); else later(() => { show("s-results"); step("s-results", true); }, 600);
   })(t0);
 }
 
 /* delete */
-function startDelete(){
+function startDelete(push = true){
   show("s-del");
+  if (push) step("s-del");
   $("dellog").innerHTML = "";
   DELETE_LINES.forEach((l,i) => later(() => {
     const d=document.createElement("div"); d.textContent=l.t; if(l.c) d.className=l.c;
     $("dellog").appendChild(d); live(l.t);
   }, 500 + i*1300));
-  later(() => { show("s-end"); later(() => $("later").classList.add("show"), 1800); }, 500 + DELETE_LINES.length*1300 + 1200);
+  later(() => { show("s-end"); step("s-end", true); later(() => $("later").classList.add("show"), 1800); }, 500 + DELETE_LINES.length*1300 + 1200);
 }
 
 function restart(){
@@ -508,34 +512,58 @@ function restart(){
   $("later").classList.remove("show");
   returnTo = "s-start";
   show("s-start");
+  const d = depth();
+  if (d > 0) history.go(-d); else history.replaceState({ s: "s-start", d: 0 }, "");
 }
 
-function openSources(){
-  if (screen !== "s-src") returnTo = screen;
+function openSources(push = true){
+  if (screen === "s-src") return;
+  returnTo = screen;
   show("s-src");
+  if (push) step("s-src"); else history.replaceState({ s: "s-src", from: returnTo, d: depth() }, "");
 }
-function closeSources(){
-  if (returnTo === "s-scan") return startScan();   // the scan was cut off: run it again
-  if (returnTo === "s-del") return startDelete();  // same for the delete sequence
-  show(returnTo);
-  if (returnTo === "s-end") $("later").classList.add("show");
+
+/* history: each screen is a step, so the browser's back button (and a phone's
+   back gesture) goes back one screen instead of leaving the exhibit */
+function depth(){ return (history.state && history.state.d) || 0; }
+function step(id, replace = false){
+  const st = { s: id, from: returnTo, d: depth() + (replace ? 0 : 1) };
+  replace ? history.replaceState(st, "") : history.pushState(st, "");
 }
+function go(id){ show(id); step(id); }
+// on-screen Back buttons: same as the browser's back (which may return to the
+// exhibition page after a #sources link), or a fallback screen on a fresh tab
+function back(fallback){
+  if (depth() > 0 || history.length > 1) return history.back();
+  show(fallback); history.replaceState({ s: fallback, d: 0 }, "");
+}
+window.addEventListener("popstate", e => {
+  const st = e.state || { s: "s-start" };
+  if (st.s === "s-src"){ returnTo = st.from || "s-start"; show("s-src"); return; }
+  if (st.s === "s-scan") return startScan(false);   // the scan was cut off: run it again
+  if (st.s === "s-del") return startDelete(false);  // same for the delete sequence
+  show(st.s);
+  if (st.s === "s-end") $("later").classList.add("show");
+});
 
 /* wire up */
 buildWhere(); buildResults(); buildWho(); buildSources();
 $("future").href = FUTURE_URL;
-$("go").onclick = () => show("s-where");
+$("go").onclick = () => go("s-where");
+$("where-back").onclick = () => back("s-start");
+$("res-back").onclick = () => back("s-where");
 $("scan-go").onclick = startScan;
-$("to-who").onclick = () => show("s-who");
-$("who-back").onclick = () => show("s-results");
+$("to-who").onclick = () => go("s-who");
+$("who-back").onclick = () => back("s-results");
 $("to-del").onclick = startDelete;
 $("who-del").onclick = startDelete;
 $("restart").onclick = restart;
 $("end-src").onclick = openSources;
 $("foot-src").onclick = openSources;
-$("src-back").onclick = closeSources;
+$("src-back").onclick = () => back(returnTo === "s-end" ? "s-end" : "s-start");
 // search-yourself.html#sources opens the concepts and sources screen directly
-const fromHash = () => { if (location.hash === "#sources") openSources(); };
+history.replaceState({ s: "s-start", d: 0 }, "");
+const fromHash = () => { if (location.hash === "#sources") openSources(depth() > 0); };
 fromHash();
 window.addEventListener("hashchange", fromHash);
 document.addEventListener("keydown", e => {

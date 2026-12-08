@@ -34,6 +34,7 @@ The wall label is done. Edit it in `index.html` under `<div class="label">`, and
 - `search-yourself.html#sources` opens the artifact straight at its concepts and sources screen.
 - On the exhibition page, clicking a screenshot opens it larger. Use the arrow keys to move between them and Esc to close.
 - The artifact returns to its start screen after 2 minutes without input, so it can run on a kiosk.
+- Every screen of the artifact is a step in the browser history, so the browser's back button (or a phone's back gesture) goes back one screen. The on-screen Back buttons do the same. The "← EXHIBIT" badge in the header of every page returns to the exhibition page.
 
 ## Publishing
 
