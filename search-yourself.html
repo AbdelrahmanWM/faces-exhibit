@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Search Yourself | An exhibit on Clearview AI</title>
 <meta name="description" content="An interactive exhibit about Clearview AI and facial recognition. Not a real product. Nothing is uploaded.">
+<meta property="og:title" content="Search Yourself | An exhibit on Clearview AI">
+<meta property="og:description" content="Search a fake face engine and find out what Clearview AI does with photos from the open web. Nothing is uploaded.">
+<meta property="og:image" content="https://abdelrahmanwm.github.io/faces-exhibit/screenshots/04-results.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230d1117'/%3E%3Crect x='7' y='7' width='18' height='18' fill='none' stroke='%2358a6ff' stroke-width='2'/%3E%3Ccircle cx='16' cy='15' r='4' fill='%23e6edf3'/%3E%3C/svg%3E">
 <style>
 :root{
   --ink:#0d1117; --panel:#121821; --line:#222c38; --dim:#8b98a9; --text:#e6edf3; --cold:#58a6ff;
@@ -14,7 +18,8 @@
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
 }
 *{box-sizing:border-box}
-html,body{margin:0;height:100%}
+html,body{margin:0}
+body{min-height:100vh;display:flex;flex-direction:column}
 body{background:var(--ink);color:var(--text);font-family:var(--mono);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
 button{font:inherit;cursor:pointer}
 a{color:inherit}
@@ -26,7 +31,7 @@ a{color:inherit}
 .logo span{color:var(--cold)}
 .badge{border:1px solid #3d4b5c;color:var(--dim);font-size:11px;letter-spacing:.12em;padding:2px 8px}
 
-main{max-width:1040px;margin:0 auto;padding:32px 24px 64px}
+main{flex:1 0 auto;width:100%;max-width:1040px;margin:0 auto;padding:32px 24px 64px}
 .screen{display:none;animation:fade .45s ease}
 .screen.on{display:block}
 @keyframes fade{from{opacity:0}to{opacity:1}}
@@ -61,15 +66,16 @@ main{max-width:1040px;margin:0 auto;padding:32px 24px 64px}
 .rhead p{color:var(--dim);margin:4px 0 0;font-size:13px}
 .progress{color:var(--dim);font-size:13px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
-.card{perspective:1200px;height:340px;background:none;border:0;padding:0;text-align:left;color:inherit}
-.inner{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.card{perspective:1200px;min-height:340px;background:none;border:0;padding:0;text-align:left;color:inherit;display:grid}
+.inner{position:relative;display:grid;transition:transform .7s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
 .card.flipped .inner{transform:rotateY(180deg)}
-.face,.back{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+/* both sides share one grid cell, so a card is as tall as its longer side */
+.face,.back{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .face{background:var(--panel);border:1px solid var(--line);padding:10px;display:flex;flex-direction:column}
 .card:hover .face{border-color:#3d4b5c}
 .thumb{flex:none;height:180px;background:#0f141b;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;position:relative}
 .thumb .box{position:absolute;border:1px solid var(--cold)}
-.meta{margin-top:10px;font-size:12px;color:var(--dim);flex:1}
+.meta{margin-top:10px;font-size:12px;color:var(--dim);flex:1;overflow-wrap:anywhere}
 .meta .pct{color:var(--text);font-size:18px}
 .meta .tap{color:var(--cold);margin-top:4px}
 .back{transform:rotateY(180deg);background:var(--paper);color:var(--paper-ink);padding:18px;display:flex;flex-direction:column;font-family:var(--sans)}
@@ -148,10 +154,11 @@ body.white .ghost:hover{background:#1f2328;color:#fff}
 
 footer{border-top:1px solid var(--line);padding:14px 24px;font-size:11px;color:#5d6b7c;font-family:var(--sans);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 body.white footer{border-color:#eee;color:#8c959f}
-footer button{background:none;border:0;color:inherit;text-decoration:underline;font-size:11px;padding:0}
+footer button,footer a{background:none;border:0;color:inherit;text-decoration:underline;font-size:11px;padding:0;font-family:inherit}
+footer nav{display:flex;gap:16px}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media (max-width:520px){main{padding:20px 16px 48px}.paper{padding:22px}.card{height:330px}}
+@media (max-width:520px){main{padding:20px 16px 48px}.paper{padding:22px}.card{min-height:330px}}
 </style>
 </head>
 <body>
@@ -252,6 +259,7 @@ footer button{background:none;border:0;color:inherit;text-decoration:underline;f
           <a id="future" href="#">See a different future</a>
           <button class="link" id="restart">Start over</button>
           <button class="link" id="end-src">Concepts and sources</button>
+          <a href="index.html">Back to the exhibit</a>
         </div>
       </div>
     </div>
@@ -273,7 +281,7 @@ footer button{background:none;border:0;color:inherit;text-decoration:underline;f
 
 <footer>
   <span>"Search Yourself" is an exhibit for ENGR 392, Concordia University, 2026. FaceIndex is fictional. The facts are about Clearview AI.</span>
-  <button id="foot-src">Concepts and sources</button>
+  <nav><button id="foot-src">Concepts and sources</button><a href="index.html">Exhibit page</a></nav>
 </footer>
 
 <script>
@@ -310,13 +318,13 @@ const RESULTS = [
     tag:"Function creep", refs:[5,6] },
   { kind:"suspect", match:"79.3", source:"match_engine/lead.jpg",
     title:"A match is not proof.",
-    body:"Randal Reid spent nearly a week in jail over thefts in a state he had never visited, after a face match. Face analysis has failed darker-skinned women up to 34.7% of the time, vs 0.8% for lighter-skinned men.",
-    tag:"Coded bias", refs:[7,8] }
+    body:"Randal Reid was jailed for nearly a week over thefts in a state he had never visited, after a face match. The sheriff's office had a Clearview contract; Clearview won't say if it was used. Face analysis misclassified up to 34.7% of darker-skinned women, vs 0.8% of lighter-skinned men.",
+    tag:"Coded bias", refs:[7,19,8] }
 ];
 
 // "Who has been searching" panel.
 const WHO = [
-  { big:"84", text:"Toronto Police investigations used Clearview. Police first said they didn't use it, then admitted officers had since October 2019.", refs:[9] },
+  { big:"84", text:"Toronto Police investigations used Clearview. Police first said they didn't use it, then admitted officers had since October 2019.", refs:[9,18] },
   { big:"Hundreds", text:"of RCMP searches. Canada's Privacy Commissioner found the RCMP broke the Privacy Act.", refs:[10] },
   { big:"48", text:"Canadian law enforcement agencies used Clearview, the 2021 investigation found.", refs:[3] },
   { big:"~1M", text:"police searches in the US by 2023, according to Clearview's CEO.", refs:[11] }
@@ -365,7 +373,9 @@ const SOURCES = [
   ["CTV News Edmonton, \"Image-scraping facial recognition technology used in Alberta deemed illegal: report,\" Feb. 3, 2021.", "https://www.ctvnews.ca/edmonton/article/image-scraping-facial-recognition-technology-used-in-alberta-deemed-illegal-report/"],
   ["S. Zuboff, \"The discovery of behavioral surplus,\" in The Age of Surveillance Capitalism, ch. 3. New York, NY, USA: PublicAffairs, 2019. (Course reading.)", ""],
   ["Allied Media Projects, Building Consentful Tech (zine). (Course reading.)", ""],
-  ["Algorithmic Justice League, AI 101 overview. (Course reading.)", ""]
+  ["Algorithmic Justice League, AI 101 overview. (Course reading.)", ""],
+  ["MobileSyrup, \"Toronto Police Service confirms it used controversial Clearview AI tool,\" Feb. 13, 2020.", "https://mobilesyrup.com/2020/02/13/toronto-police-service-clearview-ai/"],
+  ["The New York Times, report on Randal Reid's arrest, 2023, republished by NZ Herald.", "https://nzherald.co.nz/world/bad-facial-recognition-falsely-accused-american-man-given-jail-time/HCHYZY2ER5EALGJIK7C35GUUVU"]
 ];
 
 /* ===== CODE BELOW ===== */
@@ -430,7 +440,7 @@ function buildResults(){
       <div class="inner">
         <div class="face">
           <div class="thumb">${scene(r.kind)}</div>
-          <div class="meta"><div class="pct">${r.match}%</div><div>src: ${r.source}</div>${postedLine(r.kind)}<div class="tap">&gt; open</div></div>
+          <div class="meta"><div class="pct">${r.match}%</div><div>src: ${r.source.replace(/\//g, "/<wbr>")}</div>${postedLine(r.kind)}<div class="tap">&gt; open</div></div>
         </div>
         <div class="back">
           <h3>${r.title}</h3>
@@ -443,6 +453,8 @@ function buildResults(){
     const i = +card.dataset.i, on = !card.classList.contains("flipped");
     card.classList.toggle("flipped", on);
     card.setAttribute("aria-pressed", on);
+    const r = RESULTS[i];
+    card.setAttribute("aria-label", on ? `${r.title} ${r.body} Concept: ${r.tag}.` : `Match ${i+1}, ${r.match} percent, source ${r.source}. Select to reveal.`);
     if (on){ opened.add(i); live(RESULTS[i].title + " " + RESULTS[i].body); }
     const p = $("prog");
     p.textContent = opened.size === RESULTS.length ? "All 5 opened. Now try deleting your face." : `${opened.size} of ${RESULTS.length} opened`;
@@ -490,7 +502,7 @@ function startDelete(){
 function restart(){
   opened.clear(); posted.clear();
   document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed","false"));
-  document.querySelectorAll(".card").forEach(c => { c.classList.remove("flipped"); c.setAttribute("aria-pressed","false"); });
+  buildResults();
   $("prog").textContent = `0 of ${RESULTS.length} opened`;
   $("prog").classList.remove("allopen");
   $("later").classList.remove("show");
@@ -498,7 +510,16 @@ function restart(){
   show("s-start");
 }
 
-function openSources(){ returnTo = screen; show("s-src"); }
+function openSources(){
+  if (screen !== "s-src") returnTo = screen;
+  show("s-src");
+}
+function closeSources(){
+  if (returnTo === "s-scan") return startScan();   // the scan was cut off: run it again
+  if (returnTo === "s-del") return startDelete();  // same for the delete sequence
+  show(returnTo);
+  if (returnTo === "s-end") $("later").classList.add("show");
+}
 
 /* wire up */
 buildWhere(); buildResults(); buildWho(); buildSources();
@@ -512,7 +533,11 @@ $("who-del").onclick = startDelete;
 $("restart").onclick = restart;
 $("end-src").onclick = openSources;
 $("foot-src").onclick = openSources;
-$("src-back").onclick = () => { show(returnTo); if (returnTo === "s-end") $("later").classList.add("show"); };
+$("src-back").onclick = closeSources;
+// search-yourself.html#sources opens the concepts and sources screen directly
+const fromHash = () => { if (location.hash === "#sources") openSources(); };
+fromHash();
+window.addEventListener("hashchange", fromHash);
 document.addEventListener("keydown", e => {
   if (e.key === "Escape") document.querySelectorAll(".card.flipped").forEach(c => c.click());
 });
