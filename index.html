@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3 Billion Faces, Zero Consent | An exhibit on Clearview AI</title>
+<meta name="description" content="A class exhibit for ENGR 392, Concordia University, about Clearview AI and facial recognition.">
+<style>
+:root{
+  --ink:#0d1117; --line:#222c38; --dim:#8b98a9; --text:#e6edf3; --cold:#58a6ff;
+  --paper:#f6f1e7; --paper-ink:#3b2f20; --paper-dim:#7a6a55; --paper-line:#e3d9c6;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--paper-ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--cold);outline-offset:3px}
+
+/* top bar (same as the artifact) */
+.bar{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;background:var(--ink);border-bottom:1px solid var(--line);font-family:var(--mono)}
+.logo{letter-spacing:.18em;font-size:14px;color:var(--text);text-decoration:none}
+.logo span{color:var(--cold)}
+.badge{border:1px solid #3d4b5c;color:var(--dim);font-size:11px;letter-spacing:.12em;padding:2px 8px}
+
+main{max-width:880px;margin:0 auto;padding:56px 24px 72px}
+section{margin:0 0 64px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.15}
+h1{font-size:clamp(38px,7vw,64px);margin:0 0 16px;letter-spacing:-.01em}
+h2{font-size:30px;margin:0 0 14px;padding-top:14px;border-top:2px solid var(--paper-ink)}
+.intro{font-size:20px;color:var(--paper-dim);max-width:620px;margin:0 0 36px}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--paper-dim);margin:0 0 14px}
+
+/* launch button (artifact's dark style, scaled up) */
+.launch{display:inline-block;background:var(--ink);color:var(--text);font-family:var(--mono);font-size:18px;letter-spacing:.06em;text-decoration:none;padding:22px 34px;border:1px solid var(--ink)}
+.launch span{color:var(--cold)}
+.launch:hover{background:#1a2230}
+.launch-note{font-size:14px;color:var(--paper-dim);margin:14px 0 0}
+
+/* placeholders: easy to spot, easy to find (search for "PLACEHOLDER") */
+.placeholder{border:2px dashed #c9a96b;background:#fbf4e2;padding:18px 20px;color:#8a6420;font-family:var(--mono);font-size:14px}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.gallery figure{margin:0}
+.gallery a{display:block;border:1px solid var(--paper-line);background:#fff}
+.gallery img{display:block;width:100%;height:auto}
+.gallery .tall a{background:var(--ink);border-color:var(--ink)}
+.gallery .tall img{width:auto;max-width:100%;max-height:340px;margin:0 auto}
+.gallery figcaption{font-size:14px;line-height:1.45;color:var(--paper-dim);margin-top:8px}
+.gallery figcaption b{color:var(--paper-ink);font-weight:600}
+
+.future-link{display:inline-block;margin-top:6px;font-family:var(--serif);font-size:22px}
+
+footer{background:var(--ink);color:#8b98a9;border-top:1px solid var(--line);padding:16px 24px;font-size:12px}
+
+@media (max-width:520px){main{padding:36px 16px 56px}.launch{display:block;text-align:center;padding:20px}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <a class="logo" href="index.html">FACE<span>INDEX</span></a>
+  <div class="badge">EXHIBIT</div>
+</header>
+
+<main>
+
+  <!-- a. Title + intro -->
+  <section aria-labelledby="title">
+    <p class="kicker">&gt; ENGR 392 EXHIBIT</p>
+    <h1 id="title">3 Billion Faces, Zero Consent</h1>
+    <p class="intro">Clearview AI copied billions of photos from the open web to build a face search engine for police, and nobody in it was asked.</p>
+
+    <!-- b. Launch button -->
+    <a class="launch" href="search-yourself.html">&gt; Launch the artifact: <span>Search Yourself</span></a>
+    <p class="launch-note">Takes about 3 minutes. Nothing is uploaded, stored, or sent anywhere.</p>
+  </section>
+
+  <!-- c. Wall label -->
+  <section aria-labelledby="wall">
+    <h2 id="wall">Wall label</h2>
+    <!-- PLACEHOLDER: wall label, about 250 words. Replace the whole <div class="placeholder"> with <p> paragraphs. -->
+    <div class="placeholder">[PLACEHOLDER: WALL LABEL, ~250 words]</div>
+  </section>
+
+  <!-- d. Screenshots -->
+  <section aria-labelledby="shots">
+    <h2 id="shots">Screenshots</h2>
+    <div class="gallery">
+      <figure><a href="screenshots/01-start.png"><img src="screenshots/01-start.png" width="1280" height="800" loading="lazy" alt="FaceIndex start screen: Find anyone. One photo."></a>
+        <figcaption><b>1. The pitch.</b> FaceIndex presents itself the way Clearview AI markets to investigators.</figcaption></figure>
+      <figure><a href="screenshots/02-where.png"><img src="screenshots/02-where.png" width="1280" height="800" loading="lazy" alt="Step 1: choosing where you have posted photos, with My social media selected."></a>
+        <figcaption><b>2. Where have you posted?</b> Visitors pick where their photos appear. Nothing is saved.</figcaption></figure>
+      <figure><a href="screenshots/03-scanning.png"><img src="screenshots/03-scanning.png" width="1280" height="800" loading="lazy" alt="Scanning screen with a counter of faces compared and a progress bar."></a>
+        <figcaption><b>3. The search.</b> A counter runs toward 70 billion faces, the size Clearview claims.</figcaption></figure>
+      <figure><a href="screenshots/04-results.png"><img src="screenshots/04-results.png" width="1280" height="800" loading="lazy" alt="Five match cards with silhouettes and match percentages."></a>
+        <figcaption><b>4. Five matches.</b> Silhouettes only: no real faces are shown or used.</figcaption></figure>
+      <figure><a href="screenshots/05-cards-flipped.png"><img src="screenshots/05-cards-flipped.png" width="1280" height="800" loading="lazy" alt="All five cards flipped, each showing a fact and a course concept."></a>
+        <figcaption><b>5. Behind each match.</b> Every card turns over to a sourced fact and a concept from the course.</figcaption></figure>
+      <figure><a href="screenshots/06-who-searched.png"><img src="screenshots/06-who-searched.png" width="1280" height="800" loading="lazy" alt="Who has been searching: Toronto Police, RCMP, 48 Canadian agencies, about one million US searches."></a>
+        <figcaption><b>6. Who searched.</b> The police forces in Canada and the US that used Clearview, from published investigations.</figcaption></figure>
+      <figure><a href="screenshots/07-delete-sequence.png"><img src="screenshots/07-delete-sequence.png" width="1280" height="800" loading="lazy" alt="Terminal-style log of a failed request to delete your face."></a>
+        <figcaption><b>7. Try to delete it.</b> Each step of the opt-out is drawn from the record.</figcaption></figure>
+      <figure><a href="screenshots/08-ending.png"><img src="screenshots/08-ending.png" width="1280" height="800" loading="lazy" alt="White ending screen: You can't reset your face."></a>
+        <figcaption><b>8. The ending.</b> A face is not a password, and what visitors can do about it.</figcaption></figure>
+      <figure><a href="screenshots/09-concepts-sources.png"><img src="screenshots/09-concepts-sources.png" width="1280" height="800" loading="lazy" alt="Concepts and sources page listing course concepts and numbered references."></a>
+        <figcaption><b>9. Concepts and sources.</b> Every fact links back to its source.</figcaption></figure>
+      <figure class="tall"><a href="screenshots/10-mobile-results.png"><img src="screenshots/10-mobile-results.png" width="390" height="844" loading="lazy" alt="The results screen on a phone-sized screen."></a>
+        <figcaption><b>On a phone.</b> The results screen at 390 by 844 pixels.</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- e. Curatorial statement -->
+  <section aria-labelledby="statement">
+    <h2 id="statement">Curatorial statement</h2>
+    <!-- PLACEHOLDER: curatorial statement, about 500 words. Replace the whole <div class="placeholder"> with <p> paragraphs. -->
+    <div class="placeholder">[PLACEHOLDER: CURATORIAL STATEMENT, ~500 words]</div>
+  </section>
+
+  <!-- f. A different future -->
+  <section aria-labelledby="future">
+    <h2 id="future">A different future</h2>
+    <p>What if a face could be taken back? Our team imagines a 2035 where biometric consent can be revoked.</p>
+    <a class="future-link" href="future.html">Visit Revocable Face (2035) &rarr;</a>
+  </section>
+
+</main>
+
+<footer>An exhibit for ENGR 392, Concordia University, 2026. FaceIndex is fictional. The facts are about Clearview AI.</footer>
+
+</body>
+</html>

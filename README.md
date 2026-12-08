@@ -1,0 +1,32 @@
+# 3 Billion Faces, Zero Consent
+
+A class exhibit for ENGR 392, Concordia University (2026), about Clearview AI and facial recognition. Visitors use **Search Yourself**, a fake face search engine called FaceIndex, and find out what Clearview AI does with photos from the open web. FaceIndex is fictional. The facts are about Clearview AI, and every one is cited on the artifact's Concepts and sources screen.
+
+Plain HTML, CSS and JS. No build step, no frameworks, no external requests. Nothing is uploaded: there is no camera, no file input and no storage.
+
+## Files
+
+| File | What it is |
+|---|---|
+| `index.html` | Exhibition page: title, launch button, wall label, screenshots, curatorial statement, link to the future page |
+| `search-yourself.html` | The interactive artifact (self-contained, one file) |
+| `future.html` | Placeholder for the "Revocable Face (2035)" page |
+| `screenshots/` | PNGs of the artifact (1280x800, plus one 390x844 mobile shot), used in the gallery and the report |
+
+## Filling in placeholders
+
+Every placeholder contains the word `PLACEHOLDER`. To find them all:
+
+```
+grep -n PLACEHOLDER *.html
+```
+
+- **Wall label** (`index.html`, ~250 words): replace the dashed `<div class="placeholder">` under "Wall label" with your `<p>` paragraphs.
+- **Curatorial statement** (`index.html`, ~500 words): same, under "Curatorial statement".
+- **Revocable Face (2035)** (`future.html`): replace the whole file, but keep the name `future.html` so the links from `index.html` and `search-yourself.html` still work. Keep a link back to `index.html`.
+
+Delete the HTML comment above each placeholder when you replace it. To change the artifact's text, edit the block marked `EDIT CONTENT HERE` at the top of the script in `search-yourself.html`. Check any new fact against a source and add it to the `SOURCES` list.
+
+## Publishing
+
+The site is served by GitHub Pages from the `main` branch root. Push to `main` and the live site updates in a minute or two.
