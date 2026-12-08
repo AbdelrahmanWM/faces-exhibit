@@ -56,6 +56,16 @@ h2{font-size:30px;margin:0 0 14px;padding-top:14px;border-top:2px solid var(--pa
 .gallery figcaption{font-size:14px;line-height:1.45;color:var(--paper-dim);margin-top:8px}
 .gallery figcaption b{color:var(--paper-ink);font-weight:600}
 
+/* wall label: set like a museum label */
+.label{background:#fffdf8;border:1px solid var(--paper-line);padding:30px 34px;max-width:640px;font-size:18px;line-height:1.6}
+.label p{margin:0 0 14px}
+.label .tomb{font-size:14px;line-height:1.5;color:var(--paper-dim);border-bottom:1px solid var(--paper-line);padding-bottom:16px;margin-bottom:20px}
+.label .tomb b{display:block;font-family:var(--serif);font-weight:400;font-size:26px;color:var(--paper-ink);margin-bottom:4px}
+.label .lede{font-family:var(--serif);font-size:23px;line-height:1.35}
+.label .close{margin-top:22px}
+.label .ask{font-family:var(--serif);font-size:21px;margin:0}
+@media (max-width:520px){.label{padding:22px 20px;font-size:17px}}
+
 /* key facts */
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin:44px 0 0;padding:0;list-style:none}
 .facts li{border-top:2px solid var(--paper-ink);padding-top:10px;font-size:15px;line-height:1.45}
@@ -109,8 +119,16 @@ footer nav{display:flex;gap:16px}
   <!-- c. Wall label -->
   <section aria-labelledby="wall">
     <h2 id="wall">Wall label</h2>
-    <!-- PLACEHOLDER: wall label, about 250 words. Replace the whole <div class="placeholder"> with <p> paragraphs. -->
-    <div class="placeholder">[PLACEHOLDER: WALL LABEL, ~250 words]</div>
+    <div class="label">
+      <p class="tomb"><b>Search Yourself</b>FaceIndex (fictional), 2026<br>Interactive webpage<br>Based on Clearview AI, founded in the United States around 2017</p>
+      <p class="lede">Somewhere, there is a search engine for your face.</p>
+      <p>Clearview AI built it by copying billions of photos from social media, news sites and other public web pages. A police officer can upload a picture of a stranger and see everywhere that face appears online.</p>
+      <p>Most people found out in January 2020, when The New York Times exposed the company. By then, more than 600 police agencies were using it. In Canada, Toronto Police and the RCMP were among them.</p>
+      <p>No one in the database was asked. In 2021, Canada's privacy commissioners called it mass surveillance and found it broke Canadian law. Clearview left Canada. It did not delete the faces it had already collected. It now claims more than 70 billion images.</p>
+      <p>This exhibit lets you search yourself. FaceIndex is not real, and nothing you do here is uploaded or saved. Every fact you uncover is true.</p>
+      <p class="close">You can change a stolen password in a minute. You cannot change your face.</p>
+      <p class="ask">Who else has a copy of yours?</p>
+    </div>
   </section>
 
   <!-- d. Screenshots -->

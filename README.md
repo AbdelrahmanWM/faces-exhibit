@@ -8,7 +8,7 @@ Plain HTML, CSS and JS. No build step, no frameworks, no external requests. Noth
 
 | File | What it is |
 |---|---|
-| `index.html` | Exhibition page: title, launch button, wall label, screenshots, curatorial statement, link to the future page |
+| `index.html` | Exhibition page: title, launch button, key facts, wall label, screenshots, curatorial statement, link to the future page |
 | `search-yourself.html` | The interactive artifact (self-contained, one file) |
 | `future.html` | Placeholder for the "Revocable Face (2035)" page |
 | `404.html` | "Page not found" page that GitHub Pages shows for bad links |
@@ -22,11 +22,12 @@ Every placeholder contains the word `PLACEHOLDER`. To find them all:
 grep -n PLACEHOLDER *.html
 ```
 
-- **Wall label** (`index.html`, ~250 words): replace the dashed `<div class="placeholder">` under "Wall label" with your `<p>` paragraphs.
-- **Curatorial statement** (`index.html`, ~500 words): same, under "Curatorial statement".
+- **Curatorial statement** (`index.html`, ~500 words): replace the dashed `<div class="placeholder">` under "Curatorial statement" with your `<p>` paragraphs.
 - **Revocable Face (2035)** (`future.html`): replace the whole file, but keep the name `future.html` so the links from `index.html` and `search-yourself.html` still work. Keep a link back to `index.html`.
 
 Delete the HTML comment above each placeholder when you replace it. To change the artifact's text, edit the block marked `EDIT CONTENT HERE` at the top of the script in `search-yourself.html`. Check any new fact against a source and add it to the `SOURCES` list.
+
+The wall label is done. Edit it in `index.html` under `<div class="label">`, and keep it in plain language with no citations.
 
 ## Handy links
 
