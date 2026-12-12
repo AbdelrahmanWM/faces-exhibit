@@ -10,7 +10,7 @@ Plain HTML, CSS and JS. No build step, no frameworks, no external requests. Noth
 |---|---|
 | `index.html` | Exhibition page: title, launch button, key facts, wall label, screenshots, curatorial statement, link to the future page |
 | `search-yourself.html` | The interactive artifact (self-contained, one file) |
-| `future.html` | Placeholder for the "Revocable Face (2035)" page |
+| `future.html` | "Revocable Face (2035)", the speculative future design: a 2035 product page, then a 3-step simulation like the search page (face key that expires and cancels, FRIES consent requests, public search log), an ending, and a "Why each feature" rationale and sources screen |
 | `404.html` | "Page not found" page that GitHub Pages shows for bad links |
 | `screenshots/` | PNGs of the artifact (1280x800, plus one 390x844 mobile shot), used in the gallery and the report |
 
@@ -23,7 +23,7 @@ grep -n PLACEHOLDER *.html
 ```
 
 - **Curatorial statement** (`index.html`, ~500 words): replace the dashed `<div class="placeholder">` under "Curatorial statement" with your `<p>` paragraphs.
-- **Revocable Face (2035)** (`future.html`): replace the whole file, but keep the name `future.html` so the links from `index.html` and `search-yourself.html` still work. Keep a link back to `index.html`.
+- **Revocable Face (2035)** (`future.html`): done. Screenshots for the report: `screenshots/11-future.png` to `15-future-end.png`. To retake one, open `future.html?shot=s-key&done` (steps: `s-start`, `s-key`, `s-ask`, `s-log`, `s-end`, `s-src`; `&done` shows step 1 after cancelling). `shot` turns off animation and shows the step finished.
 
 Delete the HTML comment above each placeholder when you replace it. To change the artifact's text, edit the block marked `EDIT CONTENT HERE` at the top of the script in `search-yourself.html`. Check any new fact against a source and add it to the `SOURCES` list.
 
