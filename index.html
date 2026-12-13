@@ -81,6 +81,12 @@ dialog.lb::backdrop{background:rgba(13,17,23,.85)}
 .lb-bar button{background:transparent;color:var(--text);border:1px solid #3d4b5c;font:inherit;font-family:var(--mono);font-size:13px;padding:6px 12px;cursor:pointer}
 .lb-bar button:hover{border-color:var(--cold);color:var(--cold)}
 
+/* curatorial statement */
+.statement{max-width:680px}
+.statement h3{font-size:24px;margin:0 0 18px}
+.statement p{margin:0 0 16px}
+.statement .ask{font-family:var(--serif);font-size:21px;line-height:1.4}
+
 .future-link{display:inline-block;margin-top:6px;font-family:var(--serif);font-size:22px}
 
 footer{background:var(--ink);color:#8b98a9;border-top:1px solid var(--line);padding:16px 24px;font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 16px}
@@ -161,8 +167,14 @@ footer nav{display:flex;gap:16px}
   <!-- e. Curatorial statement -->
   <section aria-labelledby="statement">
     <h2 id="statement">Curatorial statement</h2>
-    <!-- PLACEHOLDER: curatorial statement, about 500 words. Replace the whole <div class="placeholder"> with <p> paragraphs. -->
-    <div class="placeholder">[PLACEHOLDER: CURATORIAL STATEMENT, ~500 words]</div>
+    <div class="statement">
+      <h3>Clearview AI: When Your Face Becomes Public Property, who owns your face?</h3>
+      <p>Clearview AI belongs in this exhibition because it shows how a hidden system can exploit someone's online social presence and turn it into a surveillance tool. Clearview scans billions of photos online and turns them into a biometric database for law enforcement and private corporations.</p>
+      <p>This artifact invites visitors to pause for a second and look past the convenience of facial recognition. It raises two important questions. First, unlike a leaked password that you can easily change, your face is permanent. Secondly, a computer match might appear unbiased, but it actually reflects human assumptions and data that do not represent everyone equally.</p>
+      <p>This exhibit shows how our online photos get collected without FRIES consent (freely given, reversible, informed, enthusiastic, and specific) and become a tool for companies and the police. It also emphasizes coded bias, showing how training datasets favor white men more than any other ethnic community. Facial recognition systems produce higher error rates for Black and darker-skinned people. Clearview makes searching through billions of faces as easy as running a Google search. This causes a shift in social norms, as people become accustomed to the idea that posted online family photos can be used as a police lineup, making it simpler for police to use computer-generated matches as proof.</p>
+      <p>Overall, as a response to these harms, our speculative redesign Revocable Face is a design that turns your face into mathematical code. This redesigns facial recognition technology, so that your face acts more like a password than a permanent identifier. Instead of letting companies collect and store your face within their data, it gives people control and authority to revoke access, cancel their biometric data, and block unauthorized searches. This reimagined design allows these systems to work with transparency and accountability. Before you exit this page, ask yourself one question.</p>
+      <p class="ask">If a single public photo can be used to track you without your knowledge, who truly owns your face?</p>
+    </div>
   </section>
 
   <!-- f. A different future -->

@@ -22,12 +22,11 @@ Every placeholder contains the word `PLACEHOLDER`. To find them all:
 grep -n PLACEHOLDER *.html
 ```
 
-- **Curatorial statement** (`index.html`, ~500 words): replace the dashed `<div class="placeholder">` under "Curatorial statement" with your `<p>` paragraphs.
 - **Revocable Face (2035)** (`future.html`): done. Screenshots for the report: `screenshots/11-future.png` to `15-future-end.png`. To retake one, open `future.html?shot=s-key&done` (steps: `s-start`, `s-key`, `s-ask`, `s-log`, `s-end`, `s-src`; `&done` shows step 1 after cancelling). `shot` turns off animation and shows the step finished.
 
 Delete the HTML comment above each placeholder when you replace it. To change the artifact's text, edit the block marked `EDIT CONTENT HERE` at the top of the script in `search-yourself.html`. Check any new fact against a source and add it to the `SOURCES` list.
 
-The wall label is done. Edit it in `index.html` under `<div class="label">`, and keep it in plain language with no citations.
+The wall label and curatorial statement are done. Edit them in `index.html` under `<div class="label">` and `<div class="statement">`.
 
 ## Handy links
 
